@@ -1,0 +1,10 @@
+.coverage
+.tox/
+__pycache__/
+build/
+dist/
+htmlcov/
+pytest_datafiles.egg-info/
+.doctrees/
+.idea/
+.venv
