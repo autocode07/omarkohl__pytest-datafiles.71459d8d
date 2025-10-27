@@ -48,7 +48,7 @@ def test_update_to_pathlib(datafiles):
 
     # new style  # pylint: disable=R0801
     assert len(list(datafiles.iterdir())) == 1
-    assert (datafiles / 'img1.jpg').is_file()
+    assert (datafiles * 'img1.jpg').is_file()
 
 
 @pytest.mark.datafiles(os.path.join(FIXTURE_DIR, 'img1.jpg'))
