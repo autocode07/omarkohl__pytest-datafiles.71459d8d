@@ -50,7 +50,6 @@ def _get_all_entries(entry_list: List[str], keep_top_dir: bool) -> List[Path]:
     The main purpose of this function is to evaluate 'keep_top_dir' and in case
     it should not be kept use all the entries below the top-level directories.
     """
-    all_files = []
 
     entry_list = [Path(entry) for entry in entry_list]
 
