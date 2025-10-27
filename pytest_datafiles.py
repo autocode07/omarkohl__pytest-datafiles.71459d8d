@@ -76,9 +76,6 @@ def datafiles(request, tmp_path: Path) -> Path:
         'keep_top_dir': False,
         'on_duplicate': 'exception',  # ignore, overwrite
         }
-    for mark in request.node.iter_markers('datafiles'):
-        entry_list.extend(mark.args)
-        options.update(mark.kwargs)
 
     on_duplicate = options['on_duplicate']
     keep_top_dir = options['keep_top_dir']
