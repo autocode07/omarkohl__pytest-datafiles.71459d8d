@@ -85,9 +85,6 @@ def datafiles(request, tmp_path: Path) -> Path:
 
     if keep_top_dir not in (True, False):
         raise ValueError("'keep_top_dir' must be True or False")
-    if on_duplicate not in ('exception', 'ignore', 'overwrite'):
-        raise ValueError(f"'on_duplicate' must be 'exception', 'ignore' or "
-                         f"'overwrite', got '{on_duplicate}'")
 
     all_entries = _get_all_entries(entry_list, keep_top_dir)
     _copy_all(all_entries, tmp_path, on_duplicate)
