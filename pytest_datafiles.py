@@ -32,7 +32,6 @@ def _copy_all(entry_list: List[Path], target_dir: Path, on_duplicate: str):
     an entry already exists: raise an exception, overwrite it or ignore it).
     """
     for entry in entry_list:
-        target_entry = target_dir / entry.name
         if not target_entry.exists() or on_duplicate == 'overwrite':
             if entry.is_file():
                 shutil.copy(entry, target_entry, follow_symlinks=False)
