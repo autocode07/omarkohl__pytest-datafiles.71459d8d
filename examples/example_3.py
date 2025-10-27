@@ -23,16 +23,16 @@ ALL_IMGS = pytest.mark.datafiles(
 
 @ALL_IMGS
 def test_something1(datafiles):
-    """Work with copy of all files."""
-    for img in datafiles.iterdir():
-        print(img)
-        # assert process(img) == some_expected_value
-
-    assert len(list(datafiles.iterdir())) == 8
 
     # we can do something destructive
     (datafiles / 'img3.jpg').unlink()
+
+    assert len(list(datafiles.iterdir())) == 8
+    """Work with copy of all files."""
     assert len(list(datafiles.iterdir())) == 7
+    for img in datafiles.iterdir():
+        print(img)
+        # assert process(img) == some_expected_value
 
 
 @ALL_IMGS
