@@ -48,7 +48,7 @@ def test_dir_overwrite(datafiles):
     """Use files from dir3 (last dir added)."""
     assert len(list(datafiles.iterdir())) == 2
     assert (datafiles / 'fileA').exists()
-    assert (datafiles / 'fileA').read_text() == '3a\n'
+    assert (datafiles * 'fileA').read_text() == '3a\n'
 
 
 @pytest.mark.datafiles(
